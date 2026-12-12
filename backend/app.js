@@ -71,6 +71,16 @@ const apiLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
+// Root route
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'ai-study-assistant-api',
+    status: 'running',
+    health: '/api/health',
+  });
+});
+
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
   const mongoStates = {

@@ -8,7 +8,8 @@ async function connectDB(uri = env.mongodbUri) {
 
   mongoose.set('strictQuery', true);
   await mongoose.connect(uri, {
-    serverSelectionTimeoutMS: 10000,
+    serverSelectionTimeoutMS: 20000,
+    family: 4,
   });
 
   return mongoose.connection;
